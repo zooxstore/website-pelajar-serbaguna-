@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Pelajar Serbaguna</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🎒 Web Pelajar Serbaguna</h1>
+    <p>SMP • SMA • SMK • MAN</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab aktif" data-tab="foto">🖼️ Foto</button>
+    <button class="tab" data-tab="belajar">📚 Belajar</button>
+    <button class="tab" data-tab="alat">🧮 Alat</button>
+  </nav>
+
+  <main>
+    <!-- ================= TAB FOTO ================= -->
+    <section id="tab-foto" class="panel aktif">
+
+      <!-- Fitur 1: Ganti Background -->
+      <div class="card">
+        <h2>1. Ganti Background Foto</h2>
+        <input type="file" id="fotoBgInput" accept="image/*">
+        <div class="warna">
+          <button data-warna="#d32f2f" class="aktif" title="Merah"></button>
+          <button data-warna="#1565c0" title="Biru"></button>
+          <button data-warna="#ffffff" title="Putih"></button>
+        </div>
+        <button id="btnBg" class="btn-merah" disabled>Ganti Background</button>
+        <p id="statusBg" class="status">Pilih foto dulu...</p>
+        <canvas id="canvasBg" class="hasil"></canvas>
+        <a id="downloadBg" class="btn-hijau" download="foto-bg.png">⬇️ Download</a>
+      </div>
+
+      <!-- Fitur 2 & 3: Resize + Kompres -->
+      <div class="card">
+        <h2>2. Resize & Kompres Foto</h2>
+        <input type="file" id="fotoResizeInput" accept="image/*">
+        <div class="row">
+          <select id="ukuranFoto">
+            <option value="3x4">3x4 (354x472)</option>
+            <option value="4x6">4x6 (472x708)</option>
+            <option value="2x3">2x3 (236x354)</option>
+          </select>
+          <select id="targetKB">
+            <option value="200">Target &lt; 200KB</option>
+            <option value="500">Target &lt; 500KB</option>
+          </select>
+        </div>
+        <button id="btnResize" class="btn-biru" disabled>Proses</button>
+        <p id="statusResize" class="status">Pilih foto dulu...</p>
+        <canvas id="canvasResize" class="hasil"></canvas>
+        <a id="downloadResize" class="btn-hijau" download="foto-resize.jpg">⬇️ Download</a>
+      </div>
+
+      <!-- Fitur 4: Gabung Foto jadi 1 Lembar -->
+      <div class="card">
+        <h2>3. Gabung Foto jadi 1 Lembar</h2>
+        <input type="file" id="fotoGabungInput" accept="image/*" multiple>
+        <button id="btnGabung" class="btn-biru" disabled>Gabung</button>
+        <p id="statusGabung" class="status">Pilih beberapa foto (maks 9)...</p>
+        <canvas id="canvasGabung" class="hasil"></canvas>
+        <a id="downloadGabung" class="btn-hijau" download="lembar-foto.jpg">⬇️ Download</a>
+      </div>
+
+      <!-- Fitur 5: Foto ke PDF -->
+      <div class="card">
+        <h2>4. Foto ke PDF</h2>
+        <input type="file" id="fotoPdfInput" accept="image/*" multiple>
+        <button id="btnPdf" class="btn-biru" disabled>Buat PDF</button>
+        <p id="statusPdf" class="status">Pilih 1 atau beberapa foto...</p>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB BELAJAR ================= -->
+    <section id="tab-belajar" class="panel">
+
+      <!-- Fitur 6: Catatan -->
+      <div class="card">
+        <h2>📝 Catatan Pelajar</h2>
+        <textarea id="catatan" placeholder="Tulis catatan pelajaran di sini..."></textarea>
+        <button id="btnSimpanCatatan" class="btn-hijau">Simpan</button>
+        <p id="statusCatatan" class="status"></p>
+      </div>
+
+      <!-- Fitur 7: To-Do -->
+      <div class="card">
+        <h2>✅ To-Do Tugas</h2>
+        <div class="row">
+          <input type="text" id="todoInput" placeholder="Nama tugas...">
+          <button id="btnTambahTodo" class="btn-biru">Tambah</button>
+        </div>
+        <ul id="todoList" class="todo-list"></ul>
+      </div>
+
+      <!-- Fitur 8: Kalkulator Nilai -->
+      <div class="card">
+        <h2>🧮 Kalkulator Rata-rata Nilai</h2>
+        <input type="text" id="nilaiInput" placeholder="Contoh: 80, 90, 75, 85">
+        <button id="btnHitungNilai" class="btn-biru">Hitung</button>
+        <p id="hasilNilai" class="status"></p>
+      </div>
+
+      <!-- Fitur 9: Timer Pomodoro -->
+      <div class="card">
+        <h2>⏱️ Timer Belajar (Pomodoro)</h2>
+        <p id="timerDisplay" class="timer">25:00</p>
+        <div class="row">
+          <button id="btnStartTimer" class="btn-hijau">Mulai</button>
+          <button id="btnResetTimer" class="btn-merah">Reset</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB ALAT ================= -->
+    <section id="tab-alat" class="panel">
+
+      <!-- Fitur 10: Konverter Satuan -->
+      <div class="card">
+        <h2>🔄 Konverter Satuan</h2>
+        <div class="row">
+          <input type="number" id="nilaiKonversi" placeholder="Nilai">
+          <select id="jenisKonversi">
+            <option value="panjang">Panjang (m ↔ cm ↔ km)</option>
+            <option value="berat">Berat (kg ↔ g ↔ ton)</option>
+            <option value="suhu">Suhu (°C ↔ °F)</option>
+          </select>
+          <select id="arahKonversi">
+            <option value="1">Meter → Cm</option>
+            <option value="2">Cm → Meter</option>
+            <option value="3">Kg → Gram</option>
+            <option value="4">Gram → Kg</option>
+            <option value="5">Celsius → Fahrenheit</option>
+            <option value="6">Fahrenheit → Celsius</option>
+          </select>
+        </div>
+        <button id="btnKonversi" class="btn-biru">Konversi</button>
+        <p id="hasilKonversi" class="status"></p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Library yang dibutuhkan (CDN) -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
